@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RC Advocacia e Consultoria | Assessoria Jurídica de Excelência</title>
+  <meta name="description" content="RC Advocacia e Consultoria oferece assessoria jurídica especializada em diversas áreas. Profissionalismo e confiança para garantir o seu sucesso.">
+  <meta name="keywords" content="advocacia, consultoria jurídica, direito civil, direito empresarial, direito trabalhista, advogado">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Google Fonts (Inter & Playfair Display) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+  <style>
+    /* Estilos customizados e configuração do Tailwind */
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      /* Fallback */
+      background: linear-gradient(180deg, #ffffff 0%, #f7f9fc 100%);
+    }
+
+    .font-serif {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* Cores primárias do projeto */
+    :root {
+      --azul-principal: #0A2463;
+      --azul-secundario: #1E3A8A;
+      --dourado-destaque: #D4AF37;
+    }
+
+    /* Preloader */
+    #preloader .loader {
+      border: 4px solid rgba(255, 255, 255, 0.2);
+      border-left-color: #D4AF37;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* Efeito de Parallax Sutil e Overlay */
+    .hero-section {
+      /* background-image: url('https://images.unsplash.com/photo-1589994965851-a8f483c5212c?q=80&w=2070&auto-format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'); */
+      /* background-attachment: fixed; */
+      /* background-position: center; */
+      /* background-repeat: no-repeat; */
+      /* background-size: cover; */
+      position: relative;
+      overflow: hidden;
+      /* Garante que o vídeo não ultrapasse a seção */
+    }
+
+    .hero-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(to top, rgba(10, 36, 99, 0.7), rgba(0, 0, 0, 0.6));
+      z-index: 1;
+    }
+
+    .hero-video {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      min-width: 100%;
+      min-height: 100%;
+      width: auto;
+      height: auto;
+      z-index: 0;
+      transform: translateX(-50%) translateY(-50%);
+      object-fit: cover;
+    }
+
+    /* Gradiente para botões e detalhes */
+    .gradient-gold {
+      background: linear-gradient(90deg, #FFD700, #D4AF37);
+      transition: all 0.3s ease;
+    }
+
+    .gradient-gold:hover {
+      background: linear-gradient(90deg, #D4AF37, #FFD700);
+      transform: scale(1.05);
+      box-shadow: 0 10px 20px rgba(212, 175, 55, 0.2);
+    }
+
+    /* Animações de entrada */
+    .animate-on-scroll {
+      opacity: 0;
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+
+    .animate-on-scroll.fade-up {
+      transform: translateY(30px);
+    }
+
+    .animate-on-scroll.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Estilo do header fixo com blur */
+    .sticky-header {
+      background-color: rgba(10, 36, 99, 0.9);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Efeito de brilho nos cards de serviço */
+    .service-card {
+      transition: all 0.3s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(212, 175, 55, 0.15);
+    }
+  </style>
+</head>
+
+<body class="text-gray-700">
+
+  <!-- ===== Preloader ===== -->
+  <div id="preloader" class="fixed inset-0 bg-[#0A2463] z-[100] flex items-center justify-center">
+    <div class="loader"></div>
+  </div>
+
+  <!-- ===== Header / Navegação ===== -->
+  <header id="header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+    <nav class="container mx-auto max-w-7xl px-6 py-4 flex justify-between items-center">
+      <!-- Logo -->
+      <a href="#inicio">
+        <img src="./img/logo02.png" alt="Logo RC Advocacia e Consultoria" class="h-16 w-auto">
+      </a>
+
+      <!-- Menu Desktop -->
+      <ul class="hidden md:flex items-center space-x-8 text-white font-medium">
+        <li><a href="#inicio" class="hover:text-[#D4AF37] transition-colors duration-300">Início</a></li>
+        <li><a href="#sobre" class="hover:text-[#D4AF37] transition-colors duration-300">Sobre</a></li>
+        <li><a href="#servicos" class="hover:text-[#D4AF37] transition-colors duration-300">Serviços</a></li>
+        <li><a href="#blog" class="hover:text-[#D4AF37] transition-colors duration-300">Blog</a></li>
+        <li><a href="#depoimentos" class="hover:text-[#D4AF37] transition-colors duration-300">Depoimentos</a></li>
+        <li><a href="#contato" class="bg-[#D4AF37] text-[#0A2463] px-5 py-2 rounded-full font-semibold hover:bg-opacity-90 transition-all duration-300 transform hover:scale-105">Contato</a></li>
+      </ul>
+
+      <!-- Botão Menu Mobile -->
+      <button id="mobile-menu-button" class="md:hidden text-white focus:outline-none z-50">
+        <i class="fas fa-bars fa-2x"></i>
+      </button>
+    </nav>
+
+    <!-- Menu Mobile (oculto por padrão) -->
+    <div id="mobile-menu" class="hidden md:hidden bg-[#0A2463] bg-opacity-95">
+      <ul class="flex flex-col items-center space-y-6 py-8 text-white">
+        <li><a href="#inicio" class="mobile-link hover:text-[#D4AF37] transition-colors duration-300">Início</a></li>
+        <li><a href="#sobre" class="mobile-link hover:text-[#D4AF37] transition-colors duration-300">Sobre</a></li>
+        <li><a href="#servicos" class="mobile-link hover:text-[#D4AF37] transition-colors duration-300">Serviços</a></li>
+        <li><a href="#blog" class="mobile-link hover:text-[#D4AF37] transition-colors duration-300">Blog</a></li>
+        <li><a href="#depoimentos" class="mobile-link hover:text-[#D4AF37] transition-colors duration-300">Depoimentos</a></li>
+        <li><a href="#contato" class="mobile-link bg-[#D4AF37] text-[#0A2463] px-6 py-2 rounded-full font-semibold hover:bg-opacity-90 transition-all duration-300">Contato</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== Seção Hero ===== -->
+    <section id="inicio" class="hero-section h-screen flex items-center justify-center text-white">
+      <video autoplay loop muted playsinline class="hero-video">
+        <!-- Vídeo de Pexels - https://www.pexels.com/video/drone-footage-of-a-city-hall-853874/ -->
+        <source src="https://videos.pexels.com/video-files/853874/853874-hd_1920_1080_25fps.mp4" type="video/mp4">
+        Seu navegador não suporta a tag de vídeo.
+      </video>
+      <div class="container mx-auto text-center z-10 px-6">
+        <h1 class="text-4xl md:text-6xl font-bold mb-4 leading-tight font-serif animate-on-scroll fade-up">Assessoria Jurídica de Excelência para o seu Sucesso</h1>
+        <p class="text-lg md:text-xl mb-8 max-w-3xl mx-auto animate-on-scroll fade-up" style="transition-delay: 200ms;">Compromisso, ética e expertise na defesa dos seus direitos e interesses.</p>
+        <a href="#contato" class="gradient-gold text-[#0A2463] font-bold py-4 px-10 rounded-full text-lg shadow-lg animate-on-scroll fade-up inline-flex items-center" style="transition-delay: 400ms;">
+          Fale com um Especialista <i class="fas fa-long-arrow-alt-right ml-3"></i>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===== Seção Sobre ===== -->
+    <section id="sobre" class="py-24">
+      <div class="container mx-auto max-w-7xl px-6">
+        <div class="grid md:grid-cols-2 gap-16 items-center">
+          <div class="animate-on-scroll fade-up">
+            <img src="https://images.unsplash.com/photo-1556157382-97eda2d62296?q=80&w=2070&auto-format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Advogada do escritório RC Advocacia" class="rounded-lg shadow-2xl w-full h-auto object-cover">
+          </div>
+          <div class="animate-on-scroll fade-up" style="transition-delay: 200ms;">
+            <h2 class="text-4xl font-bold text-[#0A2463] mb-4 font-serif">Sobre Nós</h2>
+            <div class="w-24 h-1 bg-[#D4AF37] mb-6"></div>
+            <p class="mb-4 text-lg">O escritório <strong>RC Advocacia e Consultoria</strong> nasceu do ideal de oferecer serviços jurídicos de alta qualidade, com foco em um atendimento personalizado e estratégico. Nossa missão é compreender a fundo as necessidades de cada cliente para construir soluções eficazes e seguras.</p>
+            <p class="mb-6">Com valores pautados na ética, transparência e excelência, buscamos não apenas resolver conflitos, mas também construir relações de confiança e parceria duradouras.</p>
+            <h3 class="text-xl font-semibold text-[#1E3A8A] mb-3 mt-8">Nossos Diferenciais:</h3>
+            <ul class="space-y-3">
+              <li class="flex items-start"><i class="fas fa-gavel text-[#D4AF37] mt-1 mr-3 w-5 text-center"></i><span><strong>Atuação Estratégica:</strong> Análise aprofundada para as melhores soluções.</span></li>
+              <li class="flex items-start"><i class="fas fa-handshake text-[#D4AF37] mt-1 mr-3 w-5 text-center"></i><span><strong>Atendimento Personalizado:</strong> Proximidade e dedicação total ao cliente.</span></li>
+              <li class="flex items-start"><i class="fas fa-balance-scale text-[#D4AF37] mt-1 mr-3 w-5 text-center"></i><span><strong>Transparência e Ética:</strong> Condução de cada caso com integridade e clareza.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Seção de Estatísticas ===== -->
+    <section id="estatisticas" class="py-20 bg-[#0A2463] text-white">
+      <div class="container mx-auto max-w-7xl px-6">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+          <div class="animate-on-scroll fade-up">
+            <h3 class="text-4xl md:text-5xl font-bold text-[#D4AF37] font-serif counter" data-target="15">0</h3>
+            <p class="mt-2 text-gray-300">Anos de Experiência</p>
+          </div>
+          <div class="animate-on-scroll fade-up" style="transition-delay: 150ms;">
+            <h3 class="text-4xl md:text-5xl font-bold text-[#D4AF37] font-serif counter" data-target="98">0</h3>
+            <p class="mt-2 text-gray-300">Casos com Êxito (%)</p>
+          </div>
+          <div class="animate-on-scroll fade-up" style="transition-delay: 300ms;">
+            <h3 class="text-4xl md:text-5xl font-bold text-[#D4AF37] font-serif counter" data-target="500">0</h3>
+            <p class="mt-2 text-gray-300">Clientes Satisfeitos (+)</p>
+          </div>
+          <div class="animate-on-scroll fade-up" style="transition-delay: 450ms;">
+            <h3 class="text-4xl md:text-5xl font-bold text-[#D4AF37] font-serif counter" data-target="24">0</h3>
+            <p class="mt-2 text-gray-300">Atendimento (Horas)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Seção Serviços ===== -->
+    <section id="servicos" class="py-24">
+      <div class="container mx-auto max-w-7xl px-6 text-center">
+        <h2 class="text-4xl font-bold text-[#0A2463] mb-4 font-serif animate-on-scroll fade-up">Áreas de Atuação</h2>
+        <p class="max-w-2xl mx-auto mb-16 animate-on-scroll fade-up text-lg">Oferecemos uma assessoria jurídica completa, atuando com especialização e dedicação.</p>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Cards de Serviço -->
+          <div class="service-card bg-white p-8 rounded-lg shadow-lg animate-on-scroll fade-up">
+            <div class="text-4xl text-[#D4AF37] mb-4"><i class="fas fa-landmark"></i></div>
+            <h3 class="text-2xl font-bold text-[#1E3A8A] mb-2 font-serif">Direito Civil</h3>
+            <p>Soluções para questões contratuais, obrigações, responsabilidade civil, direitos reais e de posse.</p>
+          </div>
+          <div class="service-card bg-white p-8 rounded-lg shadow-lg animate-on-scroll fade-up" style="transition-delay: 150ms;">
+            <div class="text-4xl text-[#D4AF37] mb-4"><i class="fas fa-briefcase"></i></div>
+            <h3 class="text-2xl font-bold text-[#1E3A8A] mb-2 font-serif">Direito Empresarial</h3>
+            <p>Assessoria completa para empresas, desde a constituição até a dissolução, incluindo contratos e societário.</p>
+          </div>
+          <div class="service-card bg-white p-8 rounded-lg shadow-lg animate-on-scroll fade-up" style="transition-delay: 300ms;">
+            <div class="text-4xl text-[#D4AF37] mb-4"><i class="fas fa-users"></i></div>
+            <h3 class="text-2xl font-bold text-[#1E3A8A] mb-2 font-serif">Direito Trabalhista</h3>
+            <p>Defesa dos interesses de empregados e empregadores em todas as instâncias da Justiça do Trabalho.</p>
+          </div>
+          <div class="service-card bg-white p-8 rounded-lg shadow-lg animate-on-scroll fade-up">
+            <div class="text-4xl text-[#D4AF37] mb-4"><i class="fas fa-heart"></i></div>
+            <h3 class="text-2xl font-bold text-[#1E3A8A] mb-2 font-serif">Direito de Família</h3>
+            <p>Atuação sensível e especializada em casos de divórcio, pensão alimentícia, guarda e inventários.</p>
+          </div>
+          <div class="service-card bg-white p-8 rounded-lg shadow-lg animate-on-scroll fade-up" style="transition-delay: 150ms;">
+            <div class="text-4xl text-[#D4AF37] mb-4"><i class="fas fa-shopping-cart"></i></div>
+            <h3 class="text-2xl font-bold text-[#1E3A8A] mb-2 font-serif">Direito do Consumidor</h3>
+            <p>Proteção e defesa dos direitos dos consumidores em face de práticas abusivas e produtos defeituosos.</p>
+          </div>
+          <div class="service-card bg-white p-8 rounded-lg shadow-lg animate-on-scroll fade-up" style="transition-delay: 300ms;">
+            <div class="text-4xl text-[#D4AF37] mb-4"><i class="fas fa-file-signature"></i></div>
+            <h3 class="text-2xl font-bold text-[#1E3A8A] mb-2 font-serif">Contratos</h3>
+            <p>Elaboração, análise e revisão de contratos diversos para garantir segurança jurídica em seus negócios.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Seção Blog ===== -->
+    <section id="blog" class="py-24 bg-white">
+      <div class="container mx-auto max-w-7xl px-6">
+        <div class="text-center mb-16">
+          <h2 class="text-4xl font-bold text-[#0A2463] mb-4 font-serif animate-on-scroll fade-up">Blog & Artigos</h2>
+          <p class="max-w-2xl mx-auto text-lg animate-on-scroll fade-up">Mantenha-se informado com nossas publicações sobre temas jurídicos relevantes.</p>
+        </div>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Post Cards -->
+          <div class="bg-gray-50 rounded-lg overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-300 group animate-on-scroll fade-up">
+            <div class="overflow-hidden"><img src="https://images.unsplash.com/photo-1554224155-1696413565d3?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Contrato social de empresa" class="w-full h-56 object-cover group-hover:scale-110 transition-transform duration-500"></div>
+            <div class="p-6">
+              <p class="text-sm text-gray-500 mb-2">15 de Outubro, 2025</p>
+              <h3 class="text-xl font-bold text-[#1E3A8A] mb-3 font-serif">A Importância do Contrato Social</h3>
+              <p class="text-gray-600 text-sm mb-4">Entenda por que este documento é vital para a segurança e o bom funcionamento do seu negócio.</p>
+              <a href="#" class="font-semibold text-[#D4AF37] hover:text-[#0A2463] transition-colors">Leia Mais <i class="fas fa-arrow-right ml-1"></i></a>
+            </div>
+          </div>
+          <div class="bg-gray-50 rounded-lg overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-300 group animate-on-scroll fade-up" style="transition-delay: 150ms;">
+            <div class="overflow-hidden"><img src="https://images.unsplash.com/photo-1606765962248-7ff3563c0a22?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Compras online" class="w-full h-56 object-cover group-hover:scale-110 transition-transform duration-500"></div>
+            <div class="p-6">
+              <p class="text-sm text-gray-500 mb-2">08 de Outubro, 2025</p>
+              <h3 class="text-xl font-bold text-[#1E3A8A] mb-3 font-serif">Direitos do Consumidor em Compras Online</h3>
+              <p class="text-gray-600 text-sm mb-4">Saiba como se proteger e o que fazer em caso de problemas com compras pela internet.</p>
+              <a href="#" class="font-semibold text-[#D4AF37] hover:text-[#0A2463] transition-colors">Leia Mais <i class="fas fa-arrow-right ml-1"></i></a>
+            </div>
+          </div>
+          <div class="bg-gray-50 rounded-lg overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-300 group animate-on-scroll fade-up" style="transition-delay: 300ms;">
+            <div class="overflow-hidden"><img src="https://images.unsplash.com/photo-1605647540924-852290f6b0d5?q=80&w=2070&auto-format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Reforma trabalhista" class="w-full h-56 object-cover group-hover:scale-110 transition-transform duration-500"></div>
+            <div class="p-6">
+              <p class="text-sm text-gray-500 mb-2">29 de Setembro, 2025</p>
+              <h3 class="text-xl font-bold text-[#1E3A8A] mb-3 font-serif">Reforma Trabalhista: Principais Mudanças</h3>
+              <p class="text-gray-600 text-sm mb-4">Um resumo claro sobre as alterações na CLT e seus impactos nas relações de trabalho.</p>
+              <a href="#" class="font-semibold text-[#D4AF37] hover:text-[#0A2463] transition-colors">Leia Mais <i class="fas fa-arrow-right ml-1"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Seção de Depoimentos ===== -->
+    <section id="depoimentos" class="py-24 bg-[#0A2463] text-white">
+      <div class="container mx-auto max-w-7xl px-6 relative">
+        <div class="text-center mb-16">
+          <h2 class="text-4xl font-bold mb-4 font-serif animate-on-scroll fade-up">O Que Nossos Clientes Dizem</h2>
+          <p class="max-w-2xl mx-auto text-lg text-gray-300 animate-on-scroll fade-up">Confiança e resultados que falam por si.</p>
+        </div>
+        <div id="testimonial-slider" class="overflow-hidden relative">
+          <div id="testimonial-track" class="flex transition-transform duration-500 ease-in-out">
+            <!-- Testimonial 1 -->
+            <div class="testimonial-item w-full flex-shrink-0 px-4 md:px-12 text-center">
+              <div class="text-5xl text-[#D4AF37] mb-4"><i class="fas fa-quote-left"></i></div>
+              <p class="text-xl md:text-2xl italic mb-6 max-w-3xl mx-auto">"O profissionalismo e a dedicação da equipe foram fundamentais para o sucesso do meu caso. Senti-me seguro e bem assessorado em todas as etapas."</p>
+              <h4 class="font-bold text-lg">João P. Silva</h4>
+              <p class="text-sm text-gray-400">Diretor Executivo, Tech Solutions</p>
+            </div>
+            <!-- Testimonial 2 -->
+            <div class="testimonial-item w-full flex-shrink-0 px-4 md:px-12 text-center">
+              <div class="text-5xl text-[#D4AF37] mb-4"><i class="fas fa-quote-left"></i></div>
+              <p class="text-xl md:text-2xl italic mb-6 max-w-3xl mx-auto">"Excelente assessoria na área empresarial. A RC Advocacia nos ajudou a reestruturar contratos importantes, garantindo muito mais segurança para nossa operação."</p>
+              <h4 class="font-bold text-lg">Maria F. Costa</h4>
+              <p class="text-sm text-gray-400">Gerente de Operações, Varejo ABC</p>
+            </div>
+            <!-- Testimonial 3 -->
+            <div class="testimonial-item w-full flex-shrink-0 px-4 md:px-12 text-center">
+              <div class="text-5xl text-[#D4AF37] mb-4"><i class="fas fa-quote-left"></i></div>
+              <p class="text-xl md:text-2xl italic mb-6 max-w-3xl mx-auto">"Resolveram minha questão de direito de família com muita competência e sensibilidade. Sou imensamente grata por todo o suporte."</p>
+              <h4 class="font-bold text-lg">Ana Carolina Souza</h4>
+              <p class="text-sm text-gray-400">Cliente Particular</p>
+            </div>
+          </div>
+        </div>
+        <!-- Controls -->
+        <button id="prev-testimonial" class="absolute top-1/2 left-0 -translate-y-1/2 text-white text-3xl p-2 opacity-50 hover:opacity-100 transition-opacity"><i class="fas fa-chevron-left"></i></button>
+        <button id="next-testimonial" class="absolute top-1/2 right-0 -translate-y-1/2 text-white text-3xl p-2 opacity-50 hover:opacity-100 transition-opacity"><i class="fas fa-chevron-right"></i></button>
+      </div>
+    </section>
+
+    <!-- ===== Seção Contato ===== -->
+    <section id="contato" class="py-24">
+      <div class="container mx-auto max-w-7xl px-6">
+        <div class="text-center mb-16">
+          <h2 class="text-4xl font-bold text-[#0A2463] mb-4 font-serif animate-on-scroll fade-up">Entre em Contato</h2>
+          <p class="max-w-2xl mx-auto text-lg animate-on-scroll fade-up">Estamos prontos para ouvir você. Envie sua mensagem ou entre em contato por nossos canais.</p>
+        </div>
+        <div class="grid lg:grid-cols-2 gap-12">
+          <!-- Formulário -->
+          <div class="bg-white p-8 rounded-lg shadow-lg animate-on-scroll fade-up">
+            <form id="contact-form">
+              <div class="mb-5"><label for="name" class="block text-gray-700 font-medium mb-2">Nome Completo</label><input type="text" id="name" name="name" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#D4AF37]"></div>
+              <div class="grid md:grid-cols-2 gap-4 mb-5">
+                <div><label for="email" class="block text-gray-700 font-medium mb-2">Melhor E-mail</label><input type="email" id="email" name="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#D4AF37]"></div>
+                <div><label for="phone" class="block text-gray-700 font-medium mb-2">Telefone / WhatsApp</label><input type="tel" id="phone" name="phone" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#D4AF37]"></div>
+              </div>
+              <div class="mb-5"><label for="subject" class="block text-gray-700 font-medium mb-2">Assunto</label><input type="text" id="subject" name="subject" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#D4AF37]"></div>
+              <div class="mb-6"><label for="message" class="block text-gray-700 font-medium mb-2">Mensagem</label><textarea id="message" name="message" rows="5" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#D4AF37]"></textarea></div>
+              <button type="submit" class="w-full gradient-gold text-[#0A2463] font-bold py-4 px-8 rounded-full text-lg shadow-lg">Enviar Mensagem</button>
+              <p id="form-status" class="mt-4 text-center"></p>
+            </form>
+          </div>
+          <!-- Informações de Contato -->
+          <div class="animate-on-scroll fade-up" style="transition-delay: 200ms;">
+            <div class="bg-white p-8 rounded-lg shadow-lg mb-6 h-full flex flex-col justify-between">
+              <div>
+                <h3 class="text-2xl font-bold text-[#1E3A8A] mb-6 font-serif">Informações de Contato</h3>
+                <ul class="space-y-4 text-lg">
+                  <li class="flex items-center"><i class="fas fa-phone text-[#D4AF37] w-6 mr-3"></i><span>(XX) XXXX-XXXX</span></li>
+                  <li class="flex items-center"><i class="fas fa-envelope text-[#D4AF37] w-6 mr-3"></i><span>contato@rcadvocacia.com.br</span></li>
+                  <li class="flex items-center"><i class="fas fa-map-marker-alt text-[#D4AF37] w-6 mr-3"></i><span>Av. Principal, 123, Sala 45, Centro, Sua Cidade - UF</span></li>
+                </ul>
+              </div>
+              <div class="mt-8 pt-6 border-t border-gray-200">
+                <h3 class="text-lg font-semibold text-[#1E3A8A] mb-4">Siga-nos</h3>
+                <div class="flex space-x-4">
+                  <a href="#" class="text-3xl text-gray-500 hover:text-[#0A2463] transition-colors"><i class="fab fa-linkedin"></i></a>
+                  <a href="#" class="text-3xl text-gray-500 hover:text-[#0A2463] transition-colors"><i class="fab fa-instagram"></i></a>
+                  <a href="#" class="text-3xl text-gray-500 hover:text-[#0A2463] transition-colors"><i class="fab fa-whatsapp"></i></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="bg-[#0A2463] text-white pt-20 pb-8">
+    <div class="container mx-auto max-w-7xl px-6">
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
+        <div>
+          <img src="./img/logo02.png" alt="Logo RC Advocacia e Consultoria" class="h-20 w-auto mb-4">
+          <p class="text-gray-300 text-sm">Assessoria jurídica pautada na ética, confiança e excelência.</p>
+          <div class="mt-4"><img src="https://placehold.co/80x40/ffffff/0A2463?text=OAB" alt="Selo OAB" class="rounded"></div>
+        </div>
+        <div>
+          <h3 class="text-lg font-semibold mb-4">Links Rápidos</h3>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#sobre" class="text-gray-300 hover:text-[#D4AF37] transition-colors">Sobre Nós</a></li>
+            <li><a href="#servicos" class="text-gray-300 hover:text-[#D4AF37] transition-colors">Serviços</a></li>
+            <li><a href="#blog" class="text-gray-300 hover:text-[#D4AF37] transition-colors">Blog</a></li>
+            <li><a href="#depoimentos" class="text-gray-300 hover:text-[#D4AF37] transition-colors">Depoimentos</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-lg font-semibold mb-4">Áreas de Atuação</h3>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#servicos" class="text-gray-300 hover:text-[#D4AF37] transition-colors">Direito Civil</a></li>
+            <li><a href="#servicos" class="text-gray-300 hover:text-[#D4AF37] transition-colors">Direito Empresarial</a></li>
+            <li><a href="#servicos" class="text-gray-300 hover:text-[#D4AF37] transition-colors">Direito Trabalhista</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-lg font-semibold mb-4">Contato</h3>
+          <ul class="space-y-2 text-sm text-gray-300">
+            <li>(XX) XXXX-XXXX</li>
+            <li>contato@rcadvocacia.com.br</li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-blue-800 pt-6 text-center text-sm text-gray-400">
+        <p>&copy; 2025 RC Advocacia e Consultoria. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botões Flutuantes -->
+  <button id="back-to-top" class="hidden fixed bottom-6 right-6 gradient-gold text-[#0A2463] w-12 h-12 rounded-full shadow-lg flex items-center justify-center text-xl"><i class="fas fa-arrow-up"></i></button>
+  <a href="https://wa.me/5500000000000" target="_blank" class="fixed bottom-6 left-6 bg-[#25D366] text-white w-14 h-14 rounded-full shadow-lg flex items-center justify-center text-3xl hover:bg-[#128C7E] hover:scale-110 transition-all duration-300"><i class="fab fa-whatsapp"></i></a>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const preloader = document.getElementById('preloader');
+      const header = document.getElementById('header');
+      const mobileMenuButton = document.getElementById('mobile-menu-button');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const backToTopButton = document.getElementById('back-to-top');
+      const mobileLinks = document.querySelectorAll('.mobile-link');
+      const contactForm = document.getElementById('contact-form');
+      const formStatus = document.getElementById('form-status');
+      const counters = document.querySelectorAll('.counter');
+
+      // ===== Preloader =====
+      window.addEventListener('load', () => {
+        preloader.style.transition = 'opacity 0.5s ease';
+        preloader.style.opacity = '0';
+        setTimeout(() => {
+          preloader.style.display = 'none';
+        }, 500);
+      });
+
+      // ===== Header Fixo =====
+      const handleScroll = () => {
+        header.classList.toggle('sticky-header', window.scrollY > 50);
+      };
+
+      // ===== Menu Mobile =====
+      mobileMenuButton.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+      mobileLinks.forEach(link => link.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+      // ===== Botão Voltar ao Topo =====
+      const handleBackToTop = () => backToTopButton.classList.toggle('hidden', window.scrollY <= 300);
+      backToTopButton.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+      // ===== Animações ao Rolar (Intersection Observer) =====
+      const animationObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            // Animação do contador
+            if (entry.target.classList.contains('counter')) {
+              const target = +entry.target.getAttribute('data-target');
+              if (entry.target.innerText === '0') { // Evita reiniciar a animação
+                let start = 0;
+                const duration = 2000;
+                const stepTime = Math.abs(Math.floor(duration / target));
+                const timer = setInterval(() => {
+                  start += 1;
+                  entry.target.innerText = start;
+                  if (start >= target) clearInterval(timer);
+                }, stepTime);
+              }
+            }
+            if (!entry.target.classList.contains('counter')) {
+              observer.unobserve(entry.target);
+            }
+          }
+        });
+      }, { threshold: 0.1 });
+
+      document.querySelectorAll('.animate-on-scroll').forEach(el => animationObserver.observe(el));
+      counters.forEach(counter => animationObserver.observe(counter));
+
+      // ===== Slider de Depoimentos =====
+      const track = document.getElementById('testimonial-track');
+      if (track) {
+        const items = document.querySelectorAll('.testimonial-item');
+        const nextBtn = document.getElementById('next-testimonial');
+        const prevBtn = document.getElementById('prev-testimonial');
+        let currentIndex = 0;
+        const totalItems = items.length;
+
+        const updateSlider = () => track.style.transform = `translateX(-${currentIndex * 100}%)`;
+        nextBtn.addEventListener('click', () => {
+          currentIndex = (currentIndex + 1) % totalItems;
+          updateSlider();
+        });
+        prevBtn.addEventListener('click', () => {
+          currentIndex = (currentIndex - 1 + totalItems) % totalItems;
+          updateSlider();
+        });
+      }
+
+      // ===== Validação do Formulário =====
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        formStatus.textContent = 'Enviando sua mensagem...';
+        formStatus.style.color = '#1E3A8A';
+        setTimeout(() => {
+          formStatus.textContent = 'Mensagem enviada com sucesso! Entraremos em contato em breve.';
+          formStatus.style.color = 'green';
+          contactForm.reset();
+          setTimeout(() => formStatus.textContent = '', 5000);
+        }, 1500);
+      });
+
+      // Event Listeners
+      window.addEventListener('scroll', () => {
+        handleScroll();
+        handleBackToTop();
+      });
+      handleScroll();
+      handleBackToTop();
+    });
+  </script>
+</body>
+
+</html>
